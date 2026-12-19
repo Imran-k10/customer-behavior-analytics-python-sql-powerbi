@@ -51,9 +51,13 @@ Retail teams want to know who their customers are, what they buy, and what drive
 
 [`customer_behavior_dashboard.pbix`](./customer_behavior_dashboard.pbix)
 
-- **KPI cards:** number of customers, average purchase amount, average review rating
-- **Charts:** customers by subscription status, revenue and customers by category, revenue and customers by age group
+- **KPI cards:** number of customers (3.9K), average purchase amount ($59.76), average review rating (3.75)
+- **Charts:** % of customers by subscription status; revenue and number of sales by category; revenue and number of sales by age group
 - **Slicers:** subscription status, gender, category, shipping type
+
+## Report
+
+📄 [`Customer_Shopping_Behavior_Analysis.pdf`](./Customer_Shopping_Behavior_Analysis.pdf) is the full write-up: data cleaning steps, the 10 SQL business questions with their outputs, the dashboard, and business recommendations.
 
 ## Results
 
@@ -61,7 +65,7 @@ Retail teams want to know who their customers are, what they buy, and what drive
 
 - **Clothing leads revenue:** $104,264 (about 45%), ahead of Accessories ($74,200), Footwear ($36,093) and Outerwear ($18,524).
 - **Subscribers don't spend more:** average spend is $59.49 for subscribers vs $59.87 for non-subscribers, even though subscribers are 27% of customers.
-- **Repeat buyers aren't more likely to subscribe:** 27.5% of customers with 5+ previous purchases subscribe, vs 27.0% overall.
+- **Repeat buyers aren't more likely to subscribe:** 27.6% of customers with more than 5 previous purchases subscribe (958 of 3,476), vs 27.0% overall.
 - **Men generate about 68% of revenue ($157,890 vs $75,191),** but only because they are 68% of customers. Average spend is nearly identical ($59.54 vs $60.25).
 - **Shipping type barely matters:** Express averages $60.48 vs $58.46 for Standard.
 - **Discounts don't stop big spenders:** 839 customers (50% of discounted purchases) used a discount and still spent above the average.
@@ -70,7 +74,13 @@ Retail teams want to know who their customers are, what they buy, and what drive
 - **Customer base is mature:** 80% are Loyal (over 10 previous purchases), 18% Returning, 2% New.
 - **Revenue is spread evenly across ages,** from $55.8K to $62.1K per age group, with young adults (18–31) highest.
 
-**Takeaways:** the subscription program isn't lifting spend and may need a stronger offer; Clothing is the revenue driver; and with a large loyal base, retention matters more than acquisition.
+## Business Recommendations
+
+- **Boost subscriptions:** promote exclusive benefits for subscribers, since subscribing doesn't currently lift spend
+- **Customer loyalty programs:** reward repeat buyers to move Returning customers into the Loyal segment
+- **Review discount policy:** balance sales boosts with margin control (about half of purchases of the most discounted items use a discount)
+- **Product positioning:** highlight top-rated and best-selling products in campaigns
+- **Targeted marketing:** focus on high-revenue age groups and express-shipping users
 
 ## How to Run
 
@@ -95,6 +105,7 @@ pip install -r requirements.txt
 ├── customer_behavior_analysis.ipynb     # Python: load, EDA, clean, load to MySQL
 ├── customer_behavior_queries.sql        # 10 MySQL queries
 ├── customer_behavior_dashboard.pbix     # Power BI dashboard
+├── Customer_Shopping_Behavior_Analysis.pdf  # Full project report
 ├── customer_shopping_behavior.csv       # Dataset
 ├── dashboard_screenshot.png
 └── requirements.txt
