@@ -59,12 +59,12 @@ select item_rank,item_purchased, category, total_orders
 from item_counts
 where item_rank <=3;
 
-/*Q9. Are customers who are repeat buyers (5 or more previous purchases) also likely to subscribe?*/
+/*Q9. Are customers who are repeat buyers (more than 5 previous purchases) also likely to subscribe?*/
 select subscription_status,
 count(customer_id) as repeat_buyers,
 round(100 * count(customer_id) / sum(count(customer_id)) over(), 2) as pct_of_repeat_buyers
 from customer
-where previous_purchases >=5
+where previous_purchases > 5
 group by subscription_status;
 
 /* Q10. What is the revenue contribution of each age group? */
